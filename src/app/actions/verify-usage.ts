@@ -1,8 +1,9 @@
-﻿'use server';
+'use server';
 import { cookies } from 'next/headers';
 import { createHmac, timingSafeEqual } from 'crypto';
 
-const SECRET = process.env.USAGE_HMAC_SECRET ?? 'dev-secret';
+// ⚠️  Fail-secure: si USAGE_HMAC_SECRET no está configurado, las funciones fallarán explícitamente
+const SECRET = process.env.USAGE_HMAC_SECRET ?? '';
 const FREE_LIMIT = 1;
 const COOKIE_NAME = 'ztr_usage';
 
@@ -26,6 +27,7 @@ async function decode(raw: string, fp: string): Promise<{ count: number; valid: 
 }
 
 export async function getUsage(fp: string): Promise<{ count: number; blocked: boolean }> {
+  if (!SECRET) return { count: FREE_LIMIT, blocked: true }; // Fail-secure: bloquear si no hay secret
   const store = await cookies();
   const raw = store.get(COOKIE_NAME)?.value;
   if (!raw) return { count: 0, blocked: false };
@@ -35,6 +37,7 @@ export async function getUsage(fp: string): Promise<{ count: number; blocked: bo
 }
 
 export async function incrementUsage(fp: string): Promise<void> {
+  if (!SECRET) return; // No incrementar si no hay secret configurado
   const store = await cookies();
   const raw = store.get(COOKIE_NAME)?.value;
   let current = 0;

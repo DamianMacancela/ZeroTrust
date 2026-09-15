@@ -19,9 +19,11 @@ export async function verifyAndConsumeTrial(): Promise<{
       headersList.get('cf-connecting-ip')?.trim() ||
       '127.0.0.1';
 
-    const salt =
-      process.env.NEXT_PUBLIC_AUDIT_SALT ||
-      'zerotrust_fallback_salt_2026';
+    const salt = process.env.NEXT_PUBLIC_AUDIT_SALT;
+    if (!salt) {
+      console.error('[trial-manager] NEXT_PUBLIC_AUDIT_SALT no configurado. Bloqueando trial por seguridad.');
+      return { success: false, error: 'Servicio temporalmente no disponible. Inténtelo más tarde.' };
+    }
 
     const ipHash = createHash('sha256')
       .update(rawIp + ':' + salt)

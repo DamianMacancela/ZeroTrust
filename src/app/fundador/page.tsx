@@ -53,7 +53,7 @@ export default function FounderPage() {
               </div>
 
               <div className="flex flex-wrap gap-4 mt-8">
-                <a href={`https://api.whatsapp.com/send?phone=${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '593983476198'}&text=Hola%20Damian,%20me%20interesa%20una%20asesoría%20sobre%20ZeroTrust.`} target="_blank" rel="noopener noreferrer" className="bg-slate-950 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl transition-colors">
+                <a href={`https://api.whatsapp.com/send?phone=${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ''}&text=Hola%20Damian,%20me%20interesa%20una%20asesoría%20sobre%20ZeroTrust.`} target="_blank" rel="noopener noreferrer" className="bg-slate-950 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl transition-colors">
                   Contactar Directamente
                 </a>
               </div>

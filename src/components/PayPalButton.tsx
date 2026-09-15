@@ -13,6 +13,7 @@ export default function PayPalButton({
   onSuccess, 
   onError 
 }: PayPalButtonProps) {
+  const [activePlanId, setActivePlanId] = useState<string>(planId);
   const [clientId, setClientId] = useState<string | null>(process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || null);
   const [isInitializing, setIsInitializing] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -26,10 +27,10 @@ export default function PayPalButton({
   onSuccessRef.current = onSuccess;
   onErrorRef.current = onError;
 
-  // 1. Obtener Client ID desde la API si no viene por env pública
+  // 1. Obtener Client ID y Plan ID desde la API si no viene por env pública
   useEffect(() => {
     let isMounted = true;
-    if (clientId) return;
+    if (clientId && activePlanId) return;
 
     fetch('/api/checkout/paypal/config')
       .then(res => res.json())
@@ -37,6 +38,9 @@ export default function PayPalButton({
         if (!isMounted) return;
         if (data.clientId) {
           setClientId(data.clientId);
+          if (data.planId) {
+            setActivePlanId(data.planId);
+          }
         } else {
           setLoadError("Configuración de PayPal no encontrada.");
           onErrorRef.current("Configuración de PayPal no encontrada.");
@@ -110,7 +114,7 @@ export default function PayPalButton({
           },
           createSubscription: function(data: any, actions: any) {
             return actions.subscription.create({
-              plan_id: planId
+              plan_id: activePlanId
             });
           },
           onApprove: function(data: any) {
@@ -168,7 +172,7 @@ export default function PayPalButton({
     return () => {
       isMounted = false;
     };
-  }, [clientId, isInitializing, planId]);
+  }, [clientId, isInitializing, activePlanId]);
 
   return (
     <div className="w-full relative z-10 min-h-[48px] bg-slate-900/60 rounded-xl p-3 border border-slate-700/50 flex flex-col items-center justify-center">

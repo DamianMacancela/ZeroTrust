@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { ShieldCheck, Handshake, DollarSign, ArrowRight, Briefcase, Link as LinkIcon, Mail, User } from 'lucide-react';
 
 export default function AffiliatesPage() {
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '593983476198';
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '';
   
   const [formData, setFormData] = useState({
     name: '',

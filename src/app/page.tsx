@@ -26,32 +26,38 @@ export default function LegalTechLanding() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    if (localStorage.getItem('grc_free_trial_used')) {
-      setHasUsedTrial(true);
-    }
-    // Leer parametros de pago
     const query = new URLSearchParams(window.location.search);
     const payment = query.get('payment');
-    if (payment === 'success') {
-      // H5 FIX: No activar Enterprise solo por URL param.
-      // Verificar estado real de la suscripción contra el servidor.
-      fetch('/api/usage')
-        .then(r => r.json())
-        .then(data => {
-          if (data.subscriptionActive === true) {
-            setIsProActive(true);
-            setHasUsedTrial(false);
-            localStorage.removeItem('grc_free_trial_used');
+
+    // Consultar estado de sesión real (trial o Enterprise) en servidor
+    fetch('/api/usage')
+      .then(r => r.json())
+      .then(data => {
+        if (data.subscriptionActive === true) {
+          setIsProActive(true);
+          setHasUsedTrial(false);
+          localStorage.removeItem('grc_free_trial_used');
+          if (payment === 'success') {
             setErrorMessage('Transaccion verificada. Su entorno Enterprise dedicado esta activo.');
-          } else {
-            // Pago procesándose — mostrar mensaje de bienvenida sin acceso inmediato
+          }
+        } else {
+          if (payment === 'success') {
             setErrorMessage('Pago recibido. Su licencia Enterprise se activará en breve tras confirmación del procesador de pago.');
           }
-        })
-        .catch(() => {
+          if (data.allowed === false || localStorage.getItem('grc_free_trial_used')) {
+            setHasUsedTrial(true);
+          }
+        }
+      })
+      .catch(() => {
+        if (localStorage.getItem('grc_free_trial_used')) {
+          setHasUsedTrial(true);
+        }
+        if (payment === 'success') {
           setErrorMessage('Pago recibido. Su licencia Enterprise se activará en breve tras confirmación del procesador de pago.');
-        });
-    }
+        }
+      });
+
     if (payment === 'cancelled') {
       setErrorMessage('Operacion cancelada. Protocolo de pago interrumpido de forma segura.');
     }
@@ -84,7 +90,7 @@ export default function LegalTechLanding() {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    if (hasUsedTrial) {
+    if (!isProActive && hasUsedTrial) {
       setErrorMessage('Limite de prueba alcanzado. Actualice a Enterprise.');
       if (e.target) e.target.value = '';
       return;
@@ -156,8 +162,10 @@ export default function LegalTechLanding() {
             }, 1000);
           }
 
-          setHasUsedTrial(true);
-          localStorage.setItem('grc_free_trial_used', 'true');
+          if (!isProActive) {
+            setHasUsedTrial(true);
+            localStorage.setItem('grc_free_trial_used', 'true');
+          }
           setStats({ words: 0, redacted: 0 });
           setTrialStatus('success');
           setProcessingStage('');
@@ -466,7 +474,7 @@ export default function LegalTechLanding() {
                         </a>
                       )}
                       <a 
-                        href={`https://api.whatsapp.com/send?phone=${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '593983476198'}&text=Hola,%20deseo%20adquirir%20la%20Licencia%20Anual%20de%20ZeroTrust%20Redact%20($299)%20para%20mi%20firma%20y%20firmar%20el%20DPA.`} 
+                        href={`https://api.whatsapp.com/send?phone=${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ''}&text=Hola,%20deseo%20adquirir%20la%20Licencia%20Anual%20de%20ZeroTrust%20Redact%20($299)%20para%20mi%20firma%20y%20firmar%20el%20DPA.`} 
                         target="_blank" 
                         rel="noopener noreferrer" 
                         className="w-full bg-[#10B981]/15 hover:bg-[#10B981]/25 text-[#34D399] border border-[#10B981]/30 py-3.5 px-4 rounded-xl font-black transition-all flex justify-center items-center gap-2 shadow-sm no-underline text-sm"
@@ -584,7 +592,7 @@ export default function LegalTechLanding() {
               <ul className="space-y-2.5">
                 <li className="text-xs text-slate-500"><span className="font-semibold text-slate-700">Soporte:</span> soporte@zerotrust-tech.com</li>
                 <li className="text-xs text-slate-500"><span className="font-semibold text-slate-700">Legal / DPO:</span> legal@zerotrust-tech.com</li>
-                <li className="text-xs text-slate-500"><span className="font-semibold text-red-600">Emergencias 24/7:</span> damianmacancela@gmail.com</li>
+                <li className="text-xs text-slate-500"><span className="font-semibold text-red-600">Emergencias 24/7:</span> emergencias@zerotrust-tech.com</li>
                 <li><a href="/afiliados" className="text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">Programa de Afiliados (Gana 30%)</a></li>
               </ul>
             </div>

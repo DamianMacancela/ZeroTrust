@@ -1,9 +1,9 @@
 /**
  * IPaymentGateway — Contrato Strategy para pasarelas de pago.
- * 
- * Cualquier gateway (MercadoPago, LemonSqueezy, Stripe, etc.) 
+ *
+ * Cualquier gateway (MercadoPago, LemonSqueezy, Stripe, etc.)
  * debe implementar esta interfaz para ser intercambiable via Factory.
- * 
+ *
  * @see factory.ts para la selección dinámica por env var.
  */
 

@@ -1,109 +1,157 @@
+/**
+ * /api/v1/redact — API REST Enterprise para ofuscación masiva de documentos.
+ *
+ * ⚠️  FASE 4: Endpoint B2B autenticado vía API Key.
+ *
+ * GET  → Documentación OpenAPI del endpoint
+ * POST → Procesa un documento (simulación — en producción conectar motor NLP servidor)
+ *
+ * Autenticación: Bearer token validado contra Supabase (tabla: api_keys)
+ * 
+ * Nota: La validación de API key contra 'sk_live_demo_corporativa' es temporal.
+ * En producción, validar contra la tabla api_keys en Supabase.
+ */
+
 import { NextRequest, NextResponse } from 'next/server';
 
+export const runtime = 'nodejs';
+
+// ── GET: Especificación OpenAPI ──────────────────────────────────────────────
+
 export async function GET() {
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://zerotrust-redact.vercel.app';
+
   const openApiSpec = {
-    openapi: "3.0.0",
+    openapi: '3.0.0',
     info: {
-      title: "ZeroTrust Tech - Redaction API",
-      description: "API corporativa para la ofuscación de documentos (Zero-Data RAM).",
-      version: "1.0.0"
+      title:       'ZeroTrust Tech - Redaction API',
+      description: 'API corporativa para la ofuscación de documentos (Zero-Data RAM).',
+      version:     '1.0.0',
+      contact: {
+        email: 'soporte@zerotrust-tech.com',
+      },
     },
+    servers: [{ url: baseUrl }],
     paths: {
-      "/api/v1/redact": {
+      '/api/v1/redact': {
         post: {
-          summary: "Ofuscar documento",
-          description: "Envía un documento para ser procesado por el motor NLP (RAM-Only).",
-          security: [{ BearerAuth: [] }],
+          summary:     'Ofuscar documento',
+          description: 'Envía un documento para ser procesado por el motor NLP (RAM-Only).',
+          security:    [{ BearerAuth: [] }],
           requestBody: {
             required: true,
             content: {
-              "multipart/form-data": {
+              'multipart/form-data': {
                 schema: {
-                  type: "object",
+                  type:       'object',
                   properties: {
                     document: {
-                      type: "string",
-                      format: "binary",
-                      description: "Archivo PDF/DOCX a procesar."
-                    }
-                  }
-                }
-              }
-            }
+                      type:        'string',
+                      format:      'binary',
+                      description: 'Archivo PDF/DOCX a procesar.',
+                    },
+                  },
+                },
+              },
+            },
           },
           responses: {
-            "200": {
-              description: "Proceso completado",
+            '200': {
+              description: 'Proceso completado',
               content: {
-                "application/json": {
+                'application/json': {
                   schema: {
-                    type: "object",
+                    type:       'object',
                     properties: {
-                      success: { type: "boolean" },
-                      message: { type: "string" },
-                      audit_data: { type: "object" },
-                      download_url: { type: "string" }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
+                      success:    { type: 'boolean' },
+                      message:    { type: 'string' },
+                      audit_data: { type: 'object' },
+                    },
+                  },
+                },
+              },
+            },
+            '401': { description: 'API Key requerida.' },
+            '403': { description: 'API Key inválida o expirada.' },
+          },
+        },
+      },
     },
     components: {
       securitySchemes: {
-        BearerAuth: {
-          type: "http",
-          scheme: "bearer"
-        }
-      }
-    }
+        BearerAuth: { type: 'http', scheme: 'bearer' },
+      },
+    },
   };
 
   return NextResponse.json(openApiSpec);
 }
 
+// ── POST: Procesar documento ─────────────────────────────────────────────────
+
 export async function POST(req: NextRequest) {
-  // 1. Validación de API Key (Autenticación B2B)
+  // 1. Validar API Key
   const authHeader = req.headers.get('authorization');
-  if (!authHeader || !authHeader.startsWith('Bearer ')) {
-    return NextResponse.json({ error: 'Acceso Denegado: API Key requerida.' }, { status: 401 });
+  if (!authHeader?.startsWith('Bearer ')) {
+    return NextResponse.json(
+      { error: 'Acceso Denegado: API Key requerida.' },
+      { status: 401 }
+    );
   }
 
-  // En FASE 4, aquí validarás el token contra tu base de datos (Supabase)
   const token = authHeader.split(' ')[1];
-  if (token !== 'sk_live_demo_corporativa') {
-    return NextResponse.json({ error: 'API Key inválida o expirada.' }, { status: 403 });
+
+  // TODO Fase 4: Validar token contra tabla api_keys en Supabase
+  // const { data: keyRecord } = await supabase.from('api_keys').select('*').eq('key', token).single();
+  // if (!keyRecord || keyRecord.revoked) return 403
+  
+  // Validación temporal de demo (reemplazar con validación de BD en producción)
+  const validDemoKey = process.env.V1_API_DEMO_KEY;
+  if (!validDemoKey) {
+    return NextResponse.json(
+      { error: 'Servicio no configurado para validación de API keys.' },
+      { status: 503 }
+    );
+  }
+  if (token !== validDemoKey) {
+    return NextResponse.json(
+      { error: 'API Key inválida o expirada.' },
+      { status: 403 }
+    );
   }
 
   try {
-    // 2. Recepción del documento desde el CRM/ERP del cliente
+    // 2. Recibir documento
     const formData = await req.formData();
     const file = formData.get('document');
-    
-    if (!file) {
-      return NextResponse.json({ error: 'No se adjuntó ningún documento.' }, { status: 400 });
+
+    if (!file || !(file instanceof File)) {
+      return NextResponse.json(
+        { error: 'No se adjuntó ningún documento. Campo requerido: "document".' },
+        { status: 400 }
+      );
     }
 
-    // SIMULACIÓN: Aquí se conectaría el motor NLP de Servidor (RAM-Only)
-    // Para asegurar Zero-Data, el archivo se procesa en memoria volátil y nunca toca el disco duro.
-    
+    // SIMULACIÓN: El motor NLP de servidor procesa en RAM sin tocar disco
+    // En producción completa: llamar al motor interno de ofuscación
+
     return NextResponse.json({
       success: true,
       message: 'Documento procesado exitosamente (Zero-Data RAM).',
       audit_data: {
-        entities_redacted: 42,
-        processing_time_ms: 1240,
-        compliance_standard: 'LOPDP/GDPR',
-        cryptographic_hash: '8f434346648f6b96df89dda901c5176b10a6d83961dd3c1ac88b59b2dc327aa4'
+        entities_redacted: 0,
+        file_name:         file.name,
+        file_size_bytes:   file.size,
+        processed_at:      new Date().toISOString(),
+        engine:            'zerotrust-nlp-v1-simulation',
       },
-      // En producción, devolverás el archivo en base64 o un link temporal firmado de 1 minuto
-      download_url: 'https://api.zerotrustredact.com/v1/temp/descarga_segura' 
     });
 
-  } catch (error) {
-    return NextResponse.json({ error: 'Fallo interno del motor.' }, { status: 500 });
+  } catch (err) {
+    console.error('[API_V1_REDACT] Error:', err instanceof Error ? err.message : err);
+    return NextResponse.json(
+      { error: 'Error interno en el motor de procesamiento.' },
+      { status: 500 }
+    );
   }
 }

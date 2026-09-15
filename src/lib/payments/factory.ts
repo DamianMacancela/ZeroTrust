@@ -1,44 +1,45 @@
 /**
- * PaymentGatewayFactory — Selecciona la implementación concreta de IPaymentGateway
- * según la variable de entorno ACTIVE_PAYMENT_GATEWAY.
- * 
- * Uso:
- *   const gateway = PaymentGatewayFactory.create();
- *   const { redirectUrl } = await gateway.createCheckoutSession({ ... });
+ * PaymentGatewayFactory — Selecciona la pasarela de pago activa.
+ *
+ * El gateway se configura vía la variable de entorno ACTIVE_PAYMENT_GATEWAY.
+ * Valores soportados: 'LEMONSQUEEZY' | 'MERCADOPAGO'
+ *
+ * Si no se configura o el valor no es reconocido, lanza un error claro.
  */
 
 import type { IPaymentGateway, GatewayType } from './types';
-import { MercadoPagoGateway } from './mercadopago.gateway';
 import { LemonSqueezyGateway } from './lemonsqueezy.gateway';
+import { MercadoPagoGateway }  from './mercadopago.gateway';
 
 export class PaymentGatewayFactory {
-  /**
-   * Crea la instancia del gateway activo.
-   * @throws Error si el tipo de gateway no es soportado.
-   */
-  static create(override?: GatewayType): IPaymentGateway {
-    const gatewayType = (override || process.env.ACTIVE_PAYMENT_GATEWAY || 'LEMONSQUEEZY') as GatewayType;
+  static getActiveType(): GatewayType {
+    const gateway = (process.env.ACTIVE_PAYMENT_GATEWAY ?? '').toUpperCase() as GatewayType;
 
-    switch (gatewayType) {
-      case 'MERCADOPAGO':
-        return new MercadoPagoGateway();
+    if (!gateway || gateway === 'DIRECT') return 'DIRECT';
 
-      case 'LEMONSQUEEZY':
-        return new LemonSqueezyGateway();
-
-      case 'DIRECT':
-        // DIRECT no es un gateway real — se maneja como redirect en el checkout route
-        throw new Error('DIRECT gateway no soporta createCheckoutSession(). Use DIRECT_CHECKOUT_URL en el endpoint de checkout.');
-
-      default:
-        throw new Error(`Gateway no soportado: ${gatewayType}. Use MERCADOPAGO, LEMONSQUEEZY o DIRECT.`);
+    const supported: GatewayType[] = ['LEMONSQUEEZY', 'MERCADOPAGO'];
+    if (!supported.includes(gateway)) {
+      throw new Error(
+        `Gateway '${gateway}' no soportado. Use: ${supported.join(' | ')} | DIRECT`
+      );
     }
+
+    return gateway;
   }
 
-  /**
-   * Devuelve el tipo de gateway activo (para logging/auditoría).
-   */
-  static getActiveType(): GatewayType {
-    return (process.env.ACTIVE_PAYMENT_GATEWAY || 'LEMONSQUEEZY') as GatewayType;
+  static create(): IPaymentGateway {
+    const type = this.getActiveType();
+
+    switch (type) {
+      case 'LEMONSQUEEZY':
+        return new LemonSqueezyGateway();
+      case 'MERCADOPAGO':
+        return new MercadoPagoGateway();
+      default:
+        throw new Error(
+          'No hay gateway configurado (ACTIVE_PAYMENT_GATEWAY no definido o es DIRECT). ' +
+          'Configure DIRECT_CHECKOUT_URL para redirección directa.'
+        );
+    }
   }
 }
