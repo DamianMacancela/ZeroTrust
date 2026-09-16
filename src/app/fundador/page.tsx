@@ -3,9 +3,9 @@ import { ShieldCheck, ArrowLeft, Award, Briefcase, Lock } from 'lucide-react';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Damian Fabricio Macancela | Fundador ZeroTrust Redact",
-  description: "Conoce a Damian Fabricio Macancela, experto en ciberseguridad y fundador de ZeroTrust Redact, la plataforma líder en cumplimiento LOPDP.",
-  keywords: ["Damian Fabricio Macancela", "ciberseguridad", "ZeroTrust Tech", "LOPDP Ecuador", "Zero-Data"],
+  title: "Fundador | ZeroTrust Redact",
+  description: "Conoce al experto en ciberseguridad y fundador de ZeroTrust Redact, la plataforma líder en cumplimiento LOPDP.",
+  keywords: ["Fundador", "ciberseguridad", "ZeroTrust Tech", "LOPDP Ecuador", "Zero-Data"],
 };
 
 export default function FounderPage() {
@@ -35,17 +35,17 @@ export default function FounderPage() {
               <div className="aspect-square bg-slate-100 rounded-2xl border-4 border-white shadow-lg overflow-hidden flex items-center justify-center relative">
                 {/* Placeholder for founder photo */}
                 <div className="absolute inset-0 bg-gradient-to-tr from-slate-800 to-slate-900 flex items-center justify-center">
-                  <span className="text-6xl font-black text-white/20">DM</span>
+                  <span className="text-6xl font-black text-white/20">ZT</span>
                 </div>
               </div>
             </div>
             <div className="w-full md:w-2/3">
-              <h1 className="text-4xl font-black mb-2">Damian Fabricio Macancela</h1>
+              <h1 className="text-4xl font-black mb-2">Fundador</h1>
               <h2 className="text-xl text-blue-600 font-bold mb-6">Fundador & Arquitecto de Ciberseguridad</h2>
               
               <div className="prose prose-slate prose-lg max-w-none">
                 <p>
-                  Especialista en arquitecturas de software seguro y cumplimiento normativo. Damian es el creador de <strong>ZeroTrust Redact</strong>, la tecnología pionera en Ecuador y Latinoamérica que permite a bufetes jurídicos y corporaciones procesar datos confidenciales sin exponerlos a internet (Zero-Data).
+                  Especialista en arquitecturas de software seguro y cumplimiento normativo. Es el creador de <strong>ZeroTrust Redact</strong>, la tecnología pionera en Ecuador y Latinoamérica que permite a bufetes jurídicos y corporaciones procesar datos confidenciales sin exponerlos a internet (Zero-Data).
                 </p>
                 <p>
                   Su visión es democratizar la ciberseguridad militar, entregando herramientas de ofuscación forense directamente a los navegadores web de los usuarios finales, eliminando el riesgo de multas por la Ley Orgánica de Protección de Datos Personales (LOPDP).
@@ -53,7 +53,7 @@ export default function FounderPage() {
               </div>
 
               <div className="flex flex-wrap gap-4 mt-8">
-                <a href={`https://api.whatsapp.com/send?phone=${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ''}&text=Hola%20Damian,%20me%20interesa%20una%20asesoría%20sobre%20ZeroTrust.`} target="_blank" rel="noopener noreferrer" className="bg-slate-950 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl transition-colors">
+                <a href={`https://api.whatsapp.com/send?phone=${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || ''}&text=Hola,%20me%20interesa%20una%20asesoría%20sobre%20ZeroTrust.`} target="_blank" rel="noopener noreferrer" className="bg-slate-950 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl transition-colors">
                   Contactar Directamente
                 </a>
               </div>

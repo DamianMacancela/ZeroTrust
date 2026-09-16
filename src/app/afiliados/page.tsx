@@ -15,7 +15,7 @@ export default function AffiliatesPage() {
   });
 
   const generateWhatsAppLink = () => {
-    const text = `Hola Damian, quiero unirme al Programa de Afiliados Enterprise.%0A%0A*Mi Perfil:*%0A👤 Nombre: ${formData.name}%0A✉️ Email: ${formData.email}%0A🔗 LinkedIn/Web: ${formData.linkedin}%0A🎯 Estrategia: ${formData.strategy}%0A%0APor favor, envíame mi link de afiliado y el código de 30% de descuento para mi red.`;
+    const text = `Hola, quiero unirme al Programa de Afiliados Enterprise.%0A%0A*Mi Perfil:*%0A👤 Nombre: ${formData.name}%0A✉️ Email: ${formData.email}%0A🔗 LinkedIn/Web: ${formData.linkedin}%0A🎯 Estrategia: ${formData.strategy}%0A%0APor favor, envíame mi link de afiliado y el código de 30% de descuento para mi red.`;
     return `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${text}`;
   };
 

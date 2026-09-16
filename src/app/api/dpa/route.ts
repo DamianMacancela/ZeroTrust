@@ -25,7 +25,7 @@ DATA PROCESSING AGREEMENT (DPA)
 
 Partes:
 - Responsable del Tratamiento: ${safOrg} (${safEmail})
-- Encargado del Tratamiento: ZeroTrust Tech (Damian Fabricio Macancela)
+- Encargado del Tratamiento: ZeroTrust Tech
 
 Objeto:
 ZeroTrust Tech actúa como Encargado de Tratamiento bajo LOPDP (Ecuador), 
