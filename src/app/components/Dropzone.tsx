@@ -51,6 +51,7 @@ export default function Dropzone({ onComplete }: { onComplete?: () => void }) {
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000); // Limpieza de RAM
 
         setStatus('done');
         setAiMessage('');
