@@ -248,9 +248,9 @@ export default function LegalTechLanding() {
         {/* HERO SECTION */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-red-200 bg-red-50 shadow-sm text-red-700 text-[10px] font-black uppercase tracking-[0.2em] mb-8">
-              <AlertTriangle className="h-4 w-4 text-red-600" />
-              <span>Grado Militar · Cumplimiento Estricto LATAM</span>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-slate-200 bg-white shadow-sm text-slate-700 text-[11px] font-bold uppercase tracking-[0.15em] mb-8">
+              <ShieldCheck className="h-4 w-4 text-blue-600" />
+              <span>Procesamiento Local en Navegador · Enfoque LOPDP</span>
             </div>
             <h1 className="text-5xl md:text-[68px] font-black tracking-tighter text-[#0F172A] mb-8 leading-[1.05]">
               Cumplimiento Normativo <br/><span className="text-[#334155] font-light">Cero-Riesgo para Instituciones.</span>
@@ -565,19 +565,19 @@ export default function LegalTechLanding() {
             <div>
               <h4 className="text-xs font-bold text-slate-900 uppercase tracking-widest mb-4">Producto</h4>
               <ul className="space-y-2.5">
-                <li><a href="/calculadora-multas" className="text-xs font-black text-red-600 hover:text-red-800 transition-colors">🔥 Calculadora de Multas LOPDP</a></li>
-                <li><a href="#how-it-works" className="text-xs text-slate-500 hover:text-blue-600 transition-colors">Cómo Funciona (WebAssembly)</a></li>
-                <li><a href="#security" className="text-xs text-slate-500 hover:text-blue-600 transition-colors">Arquitectura Zero-Data</a></li>
+                <li><a href="/calculadora-multas" className="text-xs font-bold text-slate-700 hover:text-blue-600 transition-colors">Calculadora Referencial LOPDP</a></li>
+                <li><a href="#adquisicion" className="text-xs text-slate-500 hover:text-blue-600 transition-colors">Sandbox Local (Web Worker)</a></li>
+                <li><a href="#compliance" className="text-xs text-slate-500 hover:text-blue-600 transition-colors">Arquitectura Zero-Data</a></li>
                 <li><a href="/docs" className="text-xs text-slate-500 hover:text-blue-600 transition-colors">Documentación Técnica (API)</a></li>
-                <li><a href="/fundador" className="text-xs text-slate-500 hover:text-blue-600 transition-colors">Sobre el Fundador</a></li>
-                <li><a href="#pricing" className="text-xs text-slate-500 hover:text-blue-600 transition-colors">Precios y Licencias</a></li>
+                <li><a href="/fundador" className="text-xs text-slate-500 hover:text-blue-600 transition-colors">Sobre el Autor</a></li>
+                <li><a href="#adquisicion" className="text-xs text-slate-500 hover:text-blue-600 transition-colors">Licenciamiento</a></li>
               </ul>
             </div>
 
             <div>
               <h4 className="text-xs font-bold text-slate-900 uppercase tracking-widest mb-4">Legal</h4>
               <ul className="space-y-2.5">
-                <li><a href="/guia-lopdp" className="text-xs font-black text-blue-600 hover:text-blue-800 transition-colors">🎁 Checklist Gratuito LOPDP</a></li>
+                <li><a href="/guia-lopdp" className="text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors">Guía y Checklist LOPDP</a></li>
                 <li><a href="/compliance" className="text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors">Cumplimiento Normativo (LATAM/UE)</a></li>
                 <li><a href="/api/dpa?org=Cliente&email=admin@cliente.com" className="text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors">Data Processing Agreement (DPA)</a></li>
                 <li><a href="/terms" className="text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors">Términos y Condiciones</a></li>
@@ -590,10 +590,9 @@ export default function LegalTechLanding() {
             <div>
               <h4 className="text-xs font-bold text-slate-900 uppercase tracking-widest mb-4">Contacto</h4>
               <ul className="space-y-2.5">
-                <li className="text-xs text-slate-500"><span className="font-semibold text-slate-700">Soporte:</span> soporte@zerotrust-tech.com</li>
-                <li className="text-xs text-slate-500"><span className="font-semibold text-slate-700">Legal / DPO:</span> legal@zerotrust-tech.com</li>
-                <li className="text-xs text-slate-500"><span className="font-semibold text-red-600">Emergencias 24/7:</span> emergencias@zerotrust-tech.com</li>
-                <li><a href="/afiliados" className="text-xs font-bold text-blue-600 hover:text-blue-800 transition-colors">Programa de Afiliados (Gana 30%)</a></li>
+                <li className="text-xs text-slate-500"><a href="mailto:damianmacancela@gmail.com" className="hover:text-blue-600">damianmacancela@gmail.com</a></li>
+                <li className="text-xs text-slate-500"><a href="https://github.com/DamianMacancela/ZeroTrust" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">Repositorio en GitHub</a></li>
+                <li className="text-xs text-slate-500"><a href="https://damianmacancela.github.io" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">Portafolio Técnico</a></li>
               </ul>
             </div>
 

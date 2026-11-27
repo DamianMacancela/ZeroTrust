@@ -72,7 +72,7 @@ export default function AffiliatesPage() {
               <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-3xl hover:bg-white/10 transition-colors">
                 <div className="w-14 h-14 bg-blue-500/20 text-blue-400 flex items-center justify-center rounded-2xl font-black text-2xl mb-6 border border-blue-500/30">1</div>
                 <h3 className="text-xl font-bold mb-4">Postula tu Perfil</h3>
-                <p className="text-slate-400 leading-relaxed">Llena el formulario abajo. Buscamos abogados, consultores TI y expertos en cumplimiento que tengan acceso a tomadores de decisiones.</p>
+                <p className="text-slate-400 leading-relaxed">Llena el formulario abajo. Buscamos profesionales de derecho y cumplimiento TI familiarizados con la normativa local.</p>
               </div>
               <div className="bg-white/5 backdrop-blur-sm border border-white/10 p-8 rounded-3xl hover:bg-white/10 transition-colors">
                 <div className="w-14 h-14 bg-emerald-500/20 text-emerald-400 flex items-center justify-center rounded-2xl font-black text-2xl mb-6 border border-emerald-500/30">2</div>
@@ -97,7 +97,7 @@ export default function AffiliatesPage() {
                 Formulario de Postulación
               </h2>
               <p className="text-blue-100 text-lg max-w-2xl mx-auto">
-                Las aplicaciones se revisan en menos de 24 horas por nuestro fundador. 
+                Las aplicaciones se revisan tras recibir el formulario de contacto.
               </p>
             </div>
             
