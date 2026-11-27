@@ -60,7 +60,7 @@ export default function RefundsPage() {
                 <li>Tras la expiración del ciclo, el acceso se degradará automáticamente al nivel gratuito.</li>
                 <li>El Usuario podrá reactivar su suscripción en cualquier momento futuro.</li>
               </ul>
-              <p>Para cancelar, el Usuario puede gestionar su suscripción directamente desde el portal de pagos de Stripe (enlace disponible en el correo de confirmación original) o contactar a nuestro equipo en soporte@zerotrust-tech.com.</p>
+              <p>Para cancelar, el Usuario puede gestionar su suscripción directamente desde el portal de su pasarela de pago o contactar a <strong>damianmacancela@gmail.com</strong>.</p>
             </section>
 
             <section>
@@ -75,13 +75,13 @@ export default function RefundsPage() {
 
             <section>
               <h2 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">5. Cómo Solicitar un Reembolso</h2>
-              <p className="mb-3">Para solicitar un reembolso, envíe un correo electrónico a <strong>soporte@zerotrust-tech.com</strong> incluyendo:</p>
+              <p className="mb-3">Para solicitar un reembolso, envíe un correo electrónico a <strong>damianmacancela@gmail.com</strong> incluyendo:</p>
               <ul className="list-disc pl-6 space-y-2">
-                <li>El correo electrónico asociado a su cuenta Stripe.</li>
+                <li>El correo electrónico asociado a su compra.</li>
                 <li>La fecha aproximada del cargo.</li>
-                <li>El motivo de la solicitud (opcional pero apreciado para mejorar el Servicio).</li>
+                <li>El motivo de la solicitud.</li>
               </ul>
-              <p className="mt-3">Los reembolsos aprobados se procesan a través de Stripe y el tiempo de acreditación depende de la entidad bancaria del Usuario (generalmente entre 5 y 10 días hábiles).</p>
+              <p className="mt-3">Los reembolsos aprobados se procesan a través de la pasarela de pago utilizada y el tiempo de acreditación depende de su entidad bancaria (generalmente entre 5 y 10 días hábiles).</p>
             </section>
 
             <section>
@@ -93,7 +93,7 @@ export default function RefundsPage() {
               <h2 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">7. Contacto</h2>
               <p>Para cualquier consulta relacionada con facturación, cancelaciones o reembolsos:</p>
               <ul className="list-disc pl-6 space-y-2 mt-3">
-                <li><strong>Soporte:</strong> soporte@zerotrust-tech.com</li>
+                <li><strong>Correo de contacto:</strong> damianmacancela@gmail.com</li>
                 <li><strong>Tiempo de respuesta:</strong> Máximo 48 horas hábiles</li>
               </ul>
             </section>

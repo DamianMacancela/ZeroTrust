@@ -39,7 +39,7 @@ ZeroTrust Tech no tiene acceso técnico a los contenidos de los documentos.
 Fecha: ${new Date().toISOString().split('T')[0]}
 Versión DPA: 1.2
 
-Para el DPA completo y firmado digitalmente, contacte: legal@zerotrust-tech.com
+Para el DPA completo, contacte: damianmacancela@gmail.com
 `.trim();
 
   return new NextResponse(dpaText, {

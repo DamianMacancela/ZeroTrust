@@ -57,7 +57,7 @@ export default function LeadMagnetPage() {
             Checklist Definitiva: LOPDP para Empresas
           </h1>
           <p className="text-xl text-slate-600 font-medium">
-            Descubre los 5 errores comunes al censurar documentos que están causando multas millonarias en Ecuador.
+            Conoce 5 errores frecuentes al ocultar información personal en documentos y cómo evitar brechas bajo la LOPDP.
           </p>
         </div>
 

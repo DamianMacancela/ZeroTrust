@@ -40,8 +40,8 @@ export default function PrivacyPage() {
               <h2 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">2. Responsable del Tratamiento</h2>
               <p className="mb-3">El responsable del tratamiento de los datos personales es:</p>
               <div className="bg-slate-50 rounded-xl border border-slate-100 p-6 space-y-1">
-                <p><strong>ZeroTrust Tech</strong></p>
-                <p>Correo electrónico del DPO: legal@zerotrust-tech.com</p>
+                <p><strong>ZeroTrust Redact</strong></p>
+                <p>Correo de contacto: damianmacancela@gmail.com</p>
                 <p>Sitio web: https://zerotrust-redact.vercel.app</p>
               </div>
             </section>
@@ -125,7 +125,7 @@ export default function PrivacyPage() {
                 <li><strong>Portabilidad:</strong> Solicitar la transferencia de sus datos a otro proveedor en formato estructurado.</li>
                 <li><strong>Limitación:</strong> Solicitar la restricción temporal del procesamiento de sus datos.</li>
               </ul>
-              <p>Para ejercer cualquiera de estos derechos, envíe un correo a <strong>legal@zerotrust-tech.com</strong> con el asunto &quot;Solicitud ARCO&quot;. Responderemos en un plazo máximo de 30 días naturales.</p>
+              <p>Para ejercer cualquiera de estos derechos, envíe un correo a <strong>damianmacancela@gmail.com</strong> con el asunto &quot;Solicitud ARCO&quot;. Responderemos en un plazo máximo de 30 días naturales.</p>
             </section>
 
             <section>
@@ -149,10 +149,10 @@ export default function PrivacyPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">11. Contacto del Delegado de Protección de Datos</h2>
-              <p>Para cualquier consulta relacionada con la protección de datos personales, puede contactar a nuestro Delegado de Protección de Datos (DPO) en:</p>
+              <h2 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">11. Contacto sobre Protección de Datos</h2>
+              <p>Para cualquier consulta relacionada con la protección de datos personales en este proyecto:</p>
               <ul className="list-disc pl-6 space-y-2 mt-3">
-                <li><strong>Correo electrónico:</strong> legal@zerotrust-tech.com</li>
+                <li><strong>Correo electrónico:</strong> damianmacancela@gmail.com</li>
                 <li><strong>Tiempo de respuesta:</strong> Máximo 30 días naturales</li>
               </ul>
             </section>

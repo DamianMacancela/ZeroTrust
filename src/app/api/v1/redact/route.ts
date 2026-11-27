@@ -28,7 +28,7 @@ export async function GET() {
       description: 'API corporativa para la ofuscación de documentos (Zero-Data RAM).',
       version:     '1.0.0',
       contact: {
-        email: 'soporte@zerotrust-tech.com',
+        email: 'damianmacancela@gmail.com',
       },
     },
     servers: [{ url: baseUrl }],

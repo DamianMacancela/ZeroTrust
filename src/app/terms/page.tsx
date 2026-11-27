@@ -124,8 +124,8 @@ export default function TermsPage() {
               <h2 className="text-2xl font-bold text-slate-900 mb-4 tracking-tight">11. Contacto</h2>
               <p>Para consultas relacionadas con estos Términos y Condiciones, puede contactarnos a través de:</p>
               <ul className="list-disc pl-6 space-y-2 mt-3">
-                <li><strong>Correo electrónico:</strong> legal@zerotrust-tech.com</li>
-                <li><strong>Soporte técnico:</strong> soporte@zerotrust-tech.com</li>
+                <li><strong>Correo de contacto:</strong> damianmacancela@gmail.com</li>
+                <li><strong>Repositorio:</strong> github.com/DamianMacancela/ZeroTrust</li>
               </ul>
             </section>
 
