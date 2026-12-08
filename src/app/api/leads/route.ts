@@ -16,7 +16,7 @@ const LeadSchema = z.object({
   company: z.string().max(200).optional(),
   message: z.string().max(2000).optional(),
   consent: z.literal(true, {
-    errorMap: () => ({ message: 'El consentimiento explícito es requerido (LOPDP Art. 8).' }),
+    error: 'El consentimiento explícito es requerido (LOPDP Art. 8).',
   }),
 });
 

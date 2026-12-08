@@ -42,20 +42,20 @@ function buildFileSchema(isEnterprise: boolean, allowZip: boolean) {
 
   return z.object({
     size: z
-      .number({ required_error: 'El tamaño del archivo es requerido.' })
+      .number({ error: 'El tamaño del archivo es requerido.' })
       .int()
       .positive('El archivo no puede estar vacío.')
       .max(maxSize, `El archivo supera el límite de ${maxSize / 1024 / 1024}MB.`),
 
     type: z
-      .string({ required_error: 'El tipo MIME es requerido.' })
+      .string({ error: 'El tipo MIME es requerido.' })
       .refine(
         (mime) => allowedTypes.includes(mime),
         `Tipo de archivo no permitido. Solo se aceptan: PDF, Word, Excel${allowZip ? ', ZIP' : ''}.`
       ),
 
     name: z
-      .string({ required_error: 'El nombre del archivo es requerido.' })
+      .string({ error: 'El nombre del archivo es requerido.' })
       .min(1, 'El nombre del archivo no puede estar vacío.')
       .max(255, 'Nombre de archivo demasiado largo.')
       .refine(
